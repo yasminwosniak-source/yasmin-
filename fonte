@@ -1,0 +1,115 @@
+/* Configuração do fundo da página */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container que cria o efeito de profundidade 3D */
+.container-cartao {
+    width: 350px;
+    height: 420px;
+    perspective: 1000px;
+}
+
+/* O cartão que vai girar */
+.cartao {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+/* Gira o cartão quando o mouse passa por cima */
+.container-cartao:hover .cartao {
+    transform: rotateY(180deg);
+}
+
+/* Estilo base para os dois lados do cartão */
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* LADO DA FRENTE (Notícia Falsa) */
+.frente {
+    background-color: #ffffff;
+    border-top: 8px solid #e74c3c;
+    color: #2c3e50;
+}
+
+/* LADO DE TRÁS (Notícia Verdadeira) */
+.tras {
+    background-color: #2ecc71;
+    color: #ffffff;
+    transform: rotateY(180deg);
+}
+
+/* Estilo das etiquetas */
+.etiqueta {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.badge-fake {
+    background-color: #fde8e8;
+    color: #e74c3c;
+}
+
+.badge-fato {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+/* Títulos e textos */
+h2 {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.texto-frente {
+    font-style: italic;
+    color: #34495e;
+}
+
+.texto-tras {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Avisos e Rodapé */
+.aviso-interacao {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    text-align: center;
+    font-style: italic;
+    margin: 0;
+}
+
+.fonte {
+    font-size: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 10px;
+    margin: 0;
+    opacity: 0.9;
+}
